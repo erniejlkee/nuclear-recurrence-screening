@@ -1,0 +1,360 @@
+{
+ "_about": "The mechanism + physics layer. One entry per mechanism family (the 'family' key matches mechanism_family in nrc_leaks.json), giving the physical preconditions/thresholds that bring the mechanism forward, the controls that retire it, and links (by id) to curated, appraised references in nrc_literature.json. Threshold values are general engineering knowledge; cite the linked literature's specific section in final use. The 'gates' array joins each family to UFSAR-derived plant design attributes (ufsar_design.json): gate_type 'structural' may exclude/elevate on physical design facts; gate_type 'control' may only reduce - credited programs and chemistry limits never exclude a mechanism (see ufsar_gating_design.md).",
+ "mechanisms": [
+  {
+   "family": "Stress-corrosion cracking",
+   "in_corpus": true,
+   "summary": "Cracking under sustained tensile stress in a specific chemical environment with little general metal loss. Sub-modes: chloride-induced transgranular SCC and intergranular SCC (IGSCC) of sensitized material.",
+   "preconditions": [
+    "material: susceptible alloy - austenitic stainless (304/316); sensitized weld HAZ for IGSCC",
+    "environment: dissolved chloride/halide (TGSCC) or stagnant oxygenated borated water (IGSCC)",
+    "stressor: sustained tensile / weld-residual stress",
+    "threshold: temperature above ~50-60 C and chloride present; wet/dry, crevice or under-deposit concentration enables cracking at low bulk chloride; IGSCC also requires sensitization + oxidizing high-temperature water"
+   ],
+   "controls": "Low-carbon/stabilized grades; stress relief; control chloride and dissolved oxygen; avoid stagnant oxygenated borated water; ASME Section XI repair / Code Case disposition.",
+   "literature": [
+    "asm13a",
+    "speidel1981",
+    "nureg0313",
+    "jones2017"
+   ],
+   "gates": [
+    {
+     "attribute": "material",
+     "test": "lacks_all",
+     "values": [
+      "stainless",
+      "austenitic",
+      "304",
+      "316"
+     ],
+     "gate_type": "structural",
+     "effect": "excludes",
+     "rationale": "SCC in this corpus requires a susceptible austenitic alloy; a component documented in non-susceptible material lacks the material precondition (re-check if corpus widens to other alloy/SCC pairs)."
+    },
+    {
+     "attribute": "material",
+     "test": "contains_any",
+     "values": [
+      "stainless",
+      "austenitic",
+      "304",
+      "316"
+     ],
+     "gate_type": "structural",
+     "effect": "elevates",
+     "rationale": "Susceptible austenitic material present; welds carry residual tensile stress."
+    },
+    {
+     "attribute": "external_environment",
+     "test": "contains_any",
+     "values": [
+      "marine",
+      "coastal",
+      "salt"
+     ],
+     "gate_type": "structural",
+     "effect": "elevates",
+     "rationale": "Coastal/marine atmosphere supplies airborne chloride; wet/dry cycling concentrates it on external surfaces."
+    },
+    {
+     "attribute": "chloride_limit",
+     "test": "exists",
+     "gate_type": "control",
+     "effect": "reduces",
+     "rationale": "Bulk chemistry limit reduces but never excludes: local concentration (crevices, wet/dry, under-deposit, markers/insulation) defeats bulk limits - see Kewaunee and STP RWST records (IN 2013-18)."
+    }
+   ]
+  },
+  {
+   "family": "Microbiologically influenced corrosion",
+   "in_corpus": true,
+   "summary": "Localized corrosion accelerated by biofilms/microbes (sulfate-reducing and iron-oxidizing bacteria): pitting, crevice, and weld attack.",
+   "preconditions": [
+    "material: carbon steel, or stainless welds with crevices",
+    "environment: untreated/under-treated raw or service water; fuel-water interface",
+    "condition: stagnant / low-flow / dead-leg geometry; weld lack-of-penetration crevices; biofilm colonization",
+    "driver: ineffective or absent biocide reaching the stagnant region"
+   ],
+   "controls": "Continuous flow; biocide that reaches dead legs; crevice-free welds; material selection; periodic monitoring/culturing.",
+   "literature": [
+    "javaherdashti2017",
+    "littlelee2007",
+    "licina1988",
+    "borenstein1994"
+   ],
+   "gates": [
+    {
+     "attribute": "fluid",
+     "test": "contains_any",
+     "values": [
+      "raw water",
+      "service water",
+      "untreated",
+      "well water",
+      "river",
+      "lake",
+      "sea",
+      "pond"
+     ],
+     "gate_type": "structural",
+     "effect": "elevates",
+     "rationale": "Untreated/raw water supplies the microbial inoculum and nutrients."
+    },
+    {
+     "attribute": "biocide_program",
+     "test": "is_true",
+     "gate_type": "control",
+     "effect": "reduces",
+     "rationale": "Biocide reduces but never excludes: treatment must actually reach stagnant/dead-leg regions, where corpus MIC events occurred despite programs."
+    }
+   ]
+  },
+  {
+   "family": "Flow-accelerated corrosion",
+   "in_corpus": false,
+   "summary": "Dissolution-driven wall thinning of carbon steel under flowing single-phase water or wet steam. Coverage mechanism - no event in the current corpus.",
+   "preconditions": [
+    "material: low-chromium carbon steel",
+    "environment: single-phase water or two-phase wet steam",
+    "condition: temperature window ~100-250 C (peak near 150 C); pH; high local flow velocity; geometry (elbows, tees, downstream of orifices)"
+   ],
+   "controls": "Chromium-bearing alloys; water chemistry (pH, oxygen); FAC inspection program (CHECWORKS); favorable geometry.",
+   "literature": [
+    "chexal1996"
+   ],
+   "gates": [
+    {
+     "attribute": "material",
+     "test": "lacks_all",
+     "values": [
+      "carbon steel",
+      "low-alloy",
+      "low alloy"
+     ],
+     "gate_type": "structural",
+     "effect": "excludes",
+     "rationale": "FAC requires low-chromium carbon steel; stainless and Cr-bearing alloys are resistant."
+    },
+    {
+     "attribute": "fluid",
+     "test": "contains_any",
+     "values": [
+      "feedwater",
+      "wet steam",
+      "two-phase"
+     ],
+     "gate_type": "structural",
+     "effect": "elevates",
+     "rationale": "Flowing hot feedwater / two-phase wet steam in the FAC temperature window (~100-250 C). Ambient stored condensate is outside the window - gate on the flowing system, not the storage tank."
+    }
+   ]
+  },
+  {
+   "family": "Fatigue",
+   "in_corpus": true,
+   "summary": "Cyclic-stress crack initiation and growth. Mechanical (vibration) and thermal (stratification, striping, turbulent penetration) sub-modes.",
+   "preconditions": [
+    "stressor: cyclic stress - engine/equipment vibration, thermal cycling, or flow-induced",
+    "condition: stress concentrators (fittings, welds, rub points); unisolable lines with temperature differentials",
+    "material: any; thin tubing and small-bore fittings especially"
+   ],
+   "controls": "Vibration mitigation (clamps, rerouting); reduce thermal cycling/differentials; design out stress raisers; monitoring.",
+   "literature": [
+    "nrcbulletin8808"
+   ],
+   "gates": [],
+   "gates_note": "Cyclic-stress sources (vibration, thermal cycling) are operational, rarely resolvable from UFSAR design data; remains 'unknown' unless plant-specific stressor data is added."
+  },
+  {
+   "family": "Galvanic corrosion",
+   "in_corpus": true,
+   "summary": "Accelerated corrosion of the less-noble metal in a dissimilar-metal couple, or at coating defects on buried metal.",
+   "preconditions": [
+    "material: dissimilar-metal couple (e.g., aluminum tank bottom)",
+    "environment: electrolyte - soil moisture or condensate",
+    "condition: electrical continuity plus coating holidays/defects"
+   ],
+   "controls": "Electrical isolation; compatible materials; coatings + cathodic protection; eliminate coating holidays.",
+   "literature": [
+    "revieuhlig2008"
+   ],
+   "gates": [
+    {
+     "attribute": "dissimilar_metal_joints",
+     "test": "is_false",
+     "gate_type": "structural",
+     "effect": "excludes",
+     "rationale": "No dissimilar-metal couple documented in the design removes the galvanic driver (re-open on any modification introducing one)."
+    },
+    {
+     "attribute": "dissimilar_metal_joints",
+     "test": "is_true",
+     "gate_type": "structural",
+     "effect": "elevates",
+     "rationale": "Dissimilar couple present; needs only electrolyte plus coating holiday."
+    },
+    {
+     "attribute": "cathodic_protection",
+     "test": "is_true",
+     "gate_type": "control",
+     "effect": "reduces",
+     "rationale": "CP reduces but never excludes: rectifier outages, shielding, and holidays are recurrent in the record."
+    }
+   ]
+  },
+  {
+   "family": "External / soil-side corrosion",
+   "in_corpus": true,
+   "summary": "External corrosion of buried or embedded steel where coating and/or cathodic protection fails.",
+   "preconditions": [
+    "material: carbon steel buried piping/tanks",
+    "environment: soil / groundwater",
+    "condition: coating holiday or disbondment; inadequate cathodic protection; aggressive soil"
+   ],
+   "controls": "Coatings + cathodic protection; buried-piping aging-management program (GALL XI.M41); excavation inspection.",
+   "literature": [
+    "revieuhlig2008"
+   ],
+   "gates": [
+    {
+     "attribute": "soil_contact",
+     "test": "is_false",
+     "gate_type": "structural",
+     "effect": "excludes",
+     "rationale": "Component and its connected piping have no soil/groundwater contact by design; the soil-side environment is absent."
+    },
+    {
+     "attribute": "soil_contact",
+     "test": "is_true",
+     "gate_type": "structural",
+     "effect": "elevates",
+     "rationale": "Buried or on-grade configuration in soil contact."
+    },
+    {
+     "attribute": "cathodic_protection",
+     "test": "is_true",
+     "gate_type": "control",
+     "effect": "reduces",
+     "rationale": "Reduces only: CP adequacy and coating condition govern, and both degrade."
+    },
+    {
+     "attribute": "coating",
+     "test": "exists",
+     "gate_type": "control",
+     "effect": "reduces",
+     "rationale": "Coating reduces exposure; holidays and disbondment concentrate attack at defects."
+    }
+   ]
+  },
+  {
+   "family": "Fuel-oil quality degradation",
+   "in_corpus": true,
+   "summary": "Degradation of stored diesel fuel oil by microbial growth/sludge or coating breakdown/contaminant - fouls filters and threatens EDG operability (not tank-wall penetration).",
+   "preconditions": [
+    "environment: stored fuel oil with water at the tank bottom (fuel-water interface)",
+    "condition: microbial growth (fungi/bacteria/yeast), tank-coating breakdown, or biocide contaminant",
+    "driver: long storage time; water ingress"
+   ],
+   "controls": "Water removal; biocide; fuel-oil chemistry program (GALL XI.M30); particulate testing (ASTM D2276).",
+   "literature": [],
+   "gates": [
+    {
+     "attribute": "fluid",
+     "test": "lacks_all",
+     "values": [
+      "fuel oil",
+      "diesel"
+     ],
+     "gate_type": "structural",
+     "effect": "excludes",
+     "rationale": "Mechanism specific to stored fuel oil with a water bottom; no fuel oil, no mechanism."
+    },
+    {
+     "attribute": "biocide_program",
+     "test": "is_true",
+     "gate_type": "control",
+     "effect": "reduces",
+     "rationale": "Fuel-oil chemistry program reduces but never excludes; water ingress between surveillances re-creates the interface."
+    }
+   ]
+  },
+  {
+   "family": "Fabrication / weld defect",
+   "in_corpus": true,
+   "summary": "Through-wall leakage from weld defects - lack of fusion/penetration, repair-weld quality, reinforcing-pad welds.",
+   "preconditions": [
+    "condition: inadequate weld quality (cleaning, heat input); repair-weld defects",
+    "driver: fabrication/installation workmanship"
+   ],
+   "controls": "Qualified weld procedures; NDE; repair-weld controls and re-inspection.",
+   "literature": [],
+   "gates": [],
+   "gates_note": "Workmanship mechanism - governed by QA/fabrication records, not UFSAR design data; not gatable."
+  },
+  {
+   "family": "Manufacturing / casting defect",
+   "in_corpus": true,
+   "summary": "Latent material defects (casting voids / mold sand, oxide-inclusion clusters) that open under service stress.",
+   "preconditions": [
+    "condition: latent inclusion or void from manufacture",
+    "driver: service stress or handling linking the defect through-wall"
+   ],
+   "controls": "Material QA; receipt NDE/RT; vendor process controls.",
+   "literature": [],
+   "gates": [],
+   "gates_note": "Latent vendor defect - governed by receipt QA/NDE records, not UFSAR design data; not gatable."
+  },
+  {
+   "family": "Structural overstress",
+   "in_corpus": true,
+   "summary": "Rupture or failure from high stress combined with a construction or design deficiency.",
+   "preconditions": [
+    "condition: fill/operational loading exceeding capacity due to construction or design deficiency"
+   ],
+   "controls": "Design review; construction QA; ASME design margins.",
+   "literature": [],
+   "gates": [],
+   "gates_note": "Design/construction deficiency - the UFSAR records intended margins, not their violation; not gatable."
+  },
+  {
+   "family": "External water intrusion",
+   "in_corpus": true,
+   "summary": "Water ingress into a system via degraded barriers (manway, seals, drains) rather than wall corrosion.",
+   "preconditions": [
+    "condition: clogged or failed drains; degraded seals; adjacent underground pipe leak",
+    "driver: external water source plus an ingress path"
+   ],
+   "controls": "Drain maintenance; seal integrity; repair of the external source leak.",
+   "literature": [],
+   "gates": [
+    {
+     "attribute": "location",
+     "test": "contains_any",
+     "values": [
+      "outdoor",
+      "yard",
+      "below grade",
+      "pit",
+      "vault"
+     ],
+     "gate_type": "structural",
+     "effect": "elevates",
+     "rationale": "Outdoor / below-grade locations supply the external water source and ingress paths."
+    }
+   ]
+  },
+  {
+   "family": "Aging assessment",
+   "in_corpus": true,
+   "summary": "An aging-management evaluation record rather than a failure event (e.g., no significant tank corrosion; leading concern is relief-valve setpoint drift).",
+   "preconditions": [
+    "n/a - assessment/data point, not a degradation event"
+   ],
+   "controls": "Aging-management programs; periodic monitoring.",
+   "literature": [],
+   "gates": [],
+   "gates_note": "Not a degradation mechanism; no gates."
+  }
+ ]
+}

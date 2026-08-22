@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this data or software, please cite the paper below."
+title: "nuclear-recurrence-screening: data and Stage-1 back-test for Learning From the Record"
+authors:
+  - family-names: Kee
+    given-names: Ernie
+repository-code: "https://github.com/erniejlkee/nuclear-recurrence-screening"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Learning From the Record: A Filtered-Probability-Space Framework for AI Screening Against Recurrence in Nuclear Operating Experience"
+  authors:
+    - family-names: Kee
+      given-names: Ernie
+    - family-names: Mohaghegh
+      given-names: Zahra
+    - family-names: Bui
+      given-names: Ha
+    - family-names: Reihani
+      given-names: Seyed
+  year: 2026
+  notes: "Manuscript in review; DOI to be added on acceptance."

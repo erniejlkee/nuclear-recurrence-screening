@@ -1,0 +1,311 @@
+{
+  "tank_families": [
+    "RWST / BWST",
+    "CST / AFW",
+    "EDG Fuel Oil",
+    "EDG Service Water",
+    "SLC",
+    "Radwaste / Demin"
+  ],
+  "codes": [
+    {
+      "code": "ASME BPVC Section III",
+      "title": "Rules for Construction of Nuclear Facility Components (Class 2/3 tanks & piping)",
+      "cat": "Construction code",
+      "tanks": [
+        "RWST / BWST",
+        "CST / AFW",
+        "EDG Fuel Oil",
+        "EDG Service Water",
+        "SLC"
+      ],
+      "note": "Original construction code for safety-related tanks (e.g., STP RWST is ASME III Class 2; SLC tank is a Class 2 boundary).",
+      "url": ""
+    },
+    {
+      "code": "ASME B96.1",
+      "title": "Welded Aluminum-Alloy Storage Tanks (INACTIVE, no replacement)",
+      "cat": "Construction code",
+      "tanks": [
+        "RWST / BWST"
+      ],
+      "note": "Construction standard for the Palisades aluminum SIRWT; contains no specific guidance for the tank-floor penetrations that leaked.",
+      "url": ""
+    },
+    {
+      "code": "ASME BPVC Section XI",
+      "title": "Inservice Inspection of Nuclear Power Plant Components (incl. IWA-5244 buried-component leak testing; App. C net-section)",
+      "cat": "Inservice inspection / repair",
+      "tanks": [
+        "RWST / BWST",
+        "CST / AFW",
+        "EDG Fuel Oil",
+        "EDG Service Water",
+        "SLC"
+      ],
+      "note": "Governs inservice inspection, leak testing, repair/replacement, and flaw evaluation of Class 1/2/3 tanks and piping.",
+      "url": ""
+    },
+    {
+      "code": "ASME Code Case N-705",
+      "title": "Temporary Acceptance of Degradation in Moderate-Energy Class 2 or 3 Vessels and Tanks",
+      "cat": "Flaw evaluation",
+      "tanks": [
+        "RWST / BWST",
+        "SLC"
+      ],
+      "note": "Used to justify continued/temporary operation of degraded tanks (Kewaunee, STP, Palisades 26-month repair window).",
+      "url": ""
+    },
+    {
+      "code": "10 CFR 50.55a",
+      "title": "Codes and Standards (incorporates ASME BPVC; ISI program requirements)",
+      "cat": "Regulation",
+      "tanks": [
+        "RWST / BWST",
+        "CST / AFW",
+        "EDG Fuel Oil",
+        "EDG Service Water",
+        "SLC"
+      ],
+      "note": "Federal rule that pulls ASME Section XI inservice-inspection requirements into the operating license.",
+      "url": "https://www.ecfr.gov/current/title-10/chapter-I/part-50/section-50.55a"
+    },
+    {
+      "code": "GALL AMP XI.M41",
+      "title": "Buried and Underground Piping and Tanks (NUREG-1801)",
+      "cat": "Aging management (GALL/license renewal)",
+      "tanks": [
+        "CST / AFW",
+        "EDG Fuel Oil"
+      ],
+      "note": "License-renewal aging-management program: coatings/wrap, cathodic protection, opportunistic & expanded inspection of buried tanks/piping.",
+      "url": "https://www.nrc.gov/docs/ML1023/ML102371274.pdf"
+    },
+    {
+      "code": "GALL AMP XI.M30",
+      "title": "Fuel Oil Chemistry (NUREG-1801)",
+      "cat": "Aging management (GALL/license renewal)",
+      "tanks": [
+        "EDG Fuel Oil"
+      ],
+      "note": "Manages internal corrosion and biological/particulate degradation of EDG fuel oil storage tanks via sampling and tank cleaning.",
+      "url": ""
+    },
+    {
+      "code": "NUREG-1801 (GALL Report)",
+      "title": "Generic Aging Lessons Learned Report",
+      "cat": "Aging management (GALL/license renewal)",
+      "tanks": [
+        "RWST / BWST",
+        "CST / AFW",
+        "EDG Fuel Oil",
+        "EDG Service Water",
+        "SLC",
+        "Radwaste / Demin"
+      ],
+      "note": "Umbrella aging-management basis; IN 2013-18 noted RWST mechanisms were not yet described for aboveground tanks in GALL.",
+      "url": ""
+    },
+    {
+      "code": "Regulatory Guide 1.137",
+      "title": "Fuel Oil Systems for Emergency Diesel Generators",
+      "cat": "Fuel oil standard",
+      "tanks": [
+        "EDG Fuel Oil"
+      ],
+      "note": "NRC guidance on EDG fuel oil system design, coating, and quality.",
+      "url": "https://www.nrc.gov/docs/ml1230/ml12300a122.pdf"
+    },
+    {
+      "code": "ANSI/ANS-59.51",
+      "title": "Fuel Oil Systems for Emergency Diesel Generators",
+      "cat": "Fuel oil standard",
+      "tanks": [
+        "EDG Fuel Oil"
+      ],
+      "note": "Industry standard; Appendix C recommends the ASTM D2276 particulate test.",
+      "url": ""
+    },
+    {
+      "code": "ASTM D975",
+      "title": "Standard Specification for Diesel Fuel Oils",
+      "cat": "Fuel oil standard",
+      "tanks": [
+        "EDG Fuel Oil"
+      ],
+      "note": "New- and stored-fuel specification (flash point, water/sediment, viscosity, etc.).",
+      "url": ""
+    },
+    {
+      "code": "ASTM D2274",
+      "title": "Oxidation Stability of Distillate Fuel Oil (Accelerated Method)",
+      "cat": "Fuel oil standard",
+      "tanks": [
+        "EDG Fuel Oil"
+      ],
+      "note": "Predicts future fuel degradation (gums); used in some plant TS insoluble-matter limits.",
+      "url": ""
+    },
+    {
+      "code": "ASTM D2276",
+      "title": "Particulate Contaminant in Aviation Turbine Fuels (filter cleanliness)",
+      "cat": "Fuel oil standard",
+      "tanks": [
+        "EDG Fuel Oil"
+      ],
+      "note": "Measures existing particulate in stored fuel; adopted in Westinghouse STS for EDG fuel.",
+      "url": ""
+    },
+    {
+      "code": "Generic Letter 89-13",
+      "title": "Service Water System Problems Affecting Safety-Related Equipment",
+      "cat": "Generic communication",
+      "tanks": [
+        "EDG Service Water"
+      ],
+      "note": "Service-water reliability program (biofouling/MIC, heat-exchanger and piping monitoring).",
+      "url": "https://www.nrc.gov/reading-rm/doc-collections/gen-comm/gen-letters/1989/gl89013.html"
+    },
+    {
+      "code": "Generic Letter 90-05",
+      "title": "Guidance for ASME Section XI Class 3 Through-Wall Flaw Evaluation",
+      "cat": "Flaw evaluation",
+      "tanks": [
+        "EDG Service Water",
+        "CST / AFW"
+      ],
+      "note": "Through-wall flaw acceptance criteria for moderate-energy Class 3 piping (used at Haddam Neck EDG service water).",
+      "url": "https://www.nrc.gov/reading-rm/doc-collections/gen-comm/gen-letters/1990/gl90005.html"
+    },
+    {
+      "code": "EPRI NP-5911SP",
+      "title": "Acceptance Criteria for Structural Evaluation of Erosion-Corrosion Thinning in Carbon Steel Piping",
+      "cat": "Flaw evaluation",
+      "tanks": [
+        "EDG Service Water"
+      ],
+      "note": "Localized-thinning evaluation method endorsed in IN 94-79 (Beaver Valley MIC pitting).",
+      "url": ""
+    },
+    {
+      "code": "IE Bulletin 79-17",
+      "title": "Pipe Cracks in Stagnant Borated Water Systems at PWR Plants",
+      "cat": "Generic communication",
+      "tanks": [
+        "RWST / BWST"
+      ],
+      "note": "IGSCC of Type 304 SS in stagnant oxygenated borated water incl. BWST/RWST suction piping.",
+      "url": "https://www.nrc.gov/reading-rm/doc-collections/gen-comm/bulletins/1979/bl79017"
+    },
+    {
+      "code": "IN 2013-18",
+      "title": "Refueling Water Storage Tank Degradation",
+      "cat": "Generic communication",
+      "tanks": [
+        "RWST / BWST"
+      ],
+      "note": "Consolidates Kewaunee, Palisades, and South Texas Project RWST leak events.",
+      "url": "https://adamswebsearch2.nrc.gov/webSearch2/main.jsp?AccessionNumber=ML13128A118"
+    },
+    {
+      "code": "IN 2012-20",
+      "title": "Chloride-Induced SCC of Austenitic Stainless Steel",
+      "cat": "Generic communication",
+      "tanks": [
+        "RWST / BWST",
+        "SLC"
+      ],
+      "note": "Chloride SCC of 300-series SS in moist, chloride-bearing surface deposits below 140F.",
+      "url": ""
+    },
+    {
+      "code": "IN 91-46",
+      "title": "Degradation of Emergency Diesel Generator Fuel Oil Delivery Systems",
+      "cat": "Generic communication",
+      "tanks": [
+        "EDG Fuel Oil"
+      ],
+      "note": "Fuel-quality/biological degradation; cites the ASTM test suite and supporting LERs.",
+      "url": "https://www.nrc.gov/reading-rm/doc-collections/gen-comm/info-notices/1991/in91046.html"
+    },
+    {
+      "code": "IN 94-79",
+      "title": "Microbiologically Influenced Corrosion of EDG Service Water Piping",
+      "cat": "Generic communication",
+      "tanks": [
+        "EDG Service Water"
+      ],
+      "note": "Through-wall MIC in stagnant EDG service-water supply piping (Haddam Neck, Beaver Valley).",
+      "url": "https://adamswebsearch2.nrc.gov/webSearch2/main.jsp?AccessionNumber=ML031060426"
+    },
+    {
+      "code": "NEI 09-14",
+      "title": "Guideline for the Management of Underground Piping and Tank Integrity",
+      "cat": "Research / guideline",
+      "tanks": [
+        "CST / AFW",
+        "EDG Fuel Oil"
+      ],
+      "note": "Industry Buried Piping Integrity Initiative guideline (inventory, risk-rank, inspect).",
+      "url": "https://www.nrc.gov/docs/ML1313/ML13130A322.pdf"
+    },
+    {
+      "code": "LR-ISG-2015-01",
+      "title": "Changes to Buried and Underground Piping and Tank Recommendations",
+      "cat": "Aging management (GALL/license renewal)",
+      "tanks": [
+        "CST / AFW",
+        "EDG Fuel Oil"
+      ],
+      "note": "License-renewal interim staff guidance updating buried-tank/piping AMP recommendations.",
+      "url": "https://www.nrc.gov/docs/ML1530/ML15308A018.pdf"
+    },
+    {
+      "code": "NUREG/CR-6876",
+      "title": "Risk-Informed Assessment of Degraded Buried Piping Systems in NPPs",
+      "cat": "Research / guideline",
+      "tanks": [
+        "CST / AFW",
+        "EDG Fuel Oil"
+      ],
+      "note": "Risk basis for buried-piping degradation assessment.",
+      "url": "https://www.nrc.gov/docs/ML0516/ML051650146.pdf"
+    },
+    {
+      "code": "NUREG/CR-6001",
+      "title": "Aging Assessment of BWR Standby Liquid Control Systems",
+      "cat": "Research / guideline",
+      "tanks": [
+        "SLC"
+      ],
+      "note": "Fleet aging basis for SLC pentaborate tanks (relief-valve drift dominant; tank SCC events documented separately).",
+      "url": "https://adamswebsearch2.nrc.gov/webSearch2/main.jsp?AccessionNumber=ML040340671"
+    },
+    {
+      "code": "10 CFR 20 / 10 CFR 50 App. I",
+      "title": "Radiation Protection / Effluent Design Objectives",
+      "cat": "Regulation",
+      "tanks": [
+        "Radwaste / Demin"
+      ],
+      "note": "Governs radioactive effluent control for radwaste and demineralized-water tank releases.",
+      "url": ""
+    },
+    {
+      "code": "10 CFR 50 Appendix B",
+      "title": "Quality Assurance Criteria / Corrective Action",
+      "cat": "Regulation",
+      "tanks": [
+        "Radwaste / Demin",
+        "RWST / BWST",
+        "CST / AFW",
+        "EDG Fuel Oil",
+        "EDG Service Water",
+        "SLC"
+      ],
+      "note": "Corrective-action and QA framework under which non-ASME tank events are dispositioned.",
+      "url": ""
+    }
+  ]
+}

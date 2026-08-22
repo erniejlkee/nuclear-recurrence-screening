@@ -1,0 +1,106 @@
+{
+  "_about": "Curated physics/engineering literature underpinning the failure mechanisms in nrc_leaks. Each entry is appraised, not just listed. FACTUAL metadata (authors/title/venue/year) is verifiable; CREDIBILITY fields are a qualitative appraisal with a stated basis. Quantitative metrics that need an indexing service (citation counts, h-index) are marked 'to verify (Scopus/WoS)' and were NOT invented. Confirm starred ('confirm') metadata before external use.",
+  "_intrinsic_vs_contextual": "Two kinds of judgment are kept separate. INTRINSIC credibility (type, venue_tier, author_standing, institution, content_basis, citations) is a fixed property of the source. CONTEXTUAL applicability is NOT fixed: 'applicability' below states the scope of conditions under which the source bears on a case, so a tailored, annotated-bibliography-style note can be written for a specific application/investigation by matching that scope to the application's (tag-derived) preconditions. The same source can be highly applicable to one component and irrelevant to another.",
+  "rubric": {
+    "type": "Source class: handbook | standard | regulatory | EPRI/industry-report | journal-review | journal-article | book | conference | preprint.",
+    "venue_tier": "Editorial rigor of the outlet (consensus handbook / standards body / regulator / peer-reviewed journal / vendor / non-reviewed).",
+    "author_standing": "Recognition of the author(s) in the field, with the basis stated.",
+    "institution": "Affiliating organization and its type (professional society, national lab, regulator, university, vendor).",
+    "content_basis": "Evidentiary basis: experimental | review-of-evidence | model/correlation | regulatory-synthesis | engineering-guidance | opinion.",
+    "citations": "Citation count + source if verifiable; otherwise 'to verify (Scopus/WoS)'. Never estimated.",
+    "relevance": "Bearing on the mechanism's preconditions in general: high | medium | low.",
+    "applicability": "CONTEXTUAL: the scope of conditions (materials, environment, components, regime) under which the source applies. Used to tailor a per-case annotation by matching this scope to the application's preconditions; assessed per investigation, not fixed.",
+    "confidence": "Our confidence that the entry's metadata and physics claims are correct as written: high | medium | low.",
+    "note": "One-line appraisal / caveat."
+  },
+  "references": [
+    {
+      "id": "asm13a",
+      "families": ["Stress-corrosion cracking"],
+      "type": "handbook",
+      "citation": {"authors": "ASM International (eds.)", "title": "Corrosion: Fundamentals, Testing, and Protection", "venue": "ASM Handbook, Vol. 13A, ASM International", "year": 2003, "doi_or_url": ""},
+      "establishes": "Chloride-induced (transgranular) SCC of austenitic stainless steels requires sustained tensile stress + dissolved chloride + temperature; susceptibility rises sharply above ~50-60 C; wet/dry, crevice, or under-deposit concentrating mechanisms enable cracking at low bulk chloride.",
+      "appraisal": {"venue_tier": "authoritative consensus handbook", "author_standing": "expert-edited compilation", "institution": "ASM International (professional society)", "content_basis": "review-of-evidence", "citations": "n/a (handbook)", "relevance": "high", "applicability": "Austenitic stainless components in chloride/halide-bearing or borated-water service with tensile/weld stress (RWST/SIRWT welds, SLC tank, SFP liners). Not applicable to carbon-steel or external soil-side cases.", "confidence": "high", "note": "Standard engineering reference; cite the specific SCC section/page in final."}
+    },
+    {
+      "id": "speidel1981",
+      "families": ["Stress-corrosion cracking"],
+      "type": "journal-article",
+      "citation": {"authors": "M. O. Speidel", "title": "Stress corrosion cracking of stainless steels in NaCl solutions", "venue": "Metallurgical Transactions A", "year": 1981, "doi_or_url": "confirm volume/pages"},
+      "establishes": "Classic quantitative treatment of chloride SCC of austenitic stainless steels: dependence on chloride concentration, temperature, and stress intensity; threshold behavior.",
+      "appraisal": {"venue_tier": "peer-reviewed journal", "author_standing": "recognized SCC authority", "institution": "academic", "content_basis": "experimental", "citations": "to verify (Scopus/WoS)", "relevance": "high", "applicability": "Use where quantitative chloride-SCC thresholds (Cl concentration / temperature / K) are needed for wetted austenitic stainless surfaces; less useful for qualitative screening.", "confidence": "medium", "note": "Canonical from field knowledge; confirm exact volume/pages/DOI."}
+    },
+    {
+      "id": "nureg0313",
+      "families": ["Stress-corrosion cracking"],
+      "type": "regulatory",
+      "citation": {"authors": "U.S. Nuclear Regulatory Commission", "title": "Technical Report on Material Selection and Processing Guidelines for BWR Coolant Pressure Boundary Piping, NUREG-0313 Rev. 2", "venue": "U.S. NRC", "year": 1988, "doi_or_url": "confirm accession"},
+      "establishes": "Intergranular SCC (IGSCC) of sensitized austenitic stainless steel in oxygenated high-temperature water; roles of sensitization (weld HAZ), tensile/residual stress, and oxidizing environment; mitigation by material/processing/chemistry.",
+      "appraisal": {"venue_tier": "regulator technical report", "author_standing": "NRC staff/consensus", "institution": "U.S. NRC", "content_basis": "regulatory-synthesis", "citations": "n/a", "relevance": "high", "applicability": "Sensitized austenitic stainless (weld HAZ) in oxygenated high-temperature water: BWR coolant-boundary piping and analogous stagnant oxygenated borated-water lines (e.g., IE Bulletin 79-17). Less applicable to low-oxygen PWR borated water.", "confidence": "high", "note": "Underpins the IGSCC precondition set."}
+    },
+    {
+      "id": "javaherdashti2017",
+      "families": ["Microbiologically influenced corrosion"],
+      "type": "book",
+      "citation": {"authors": "R. Javaherdashti", "title": "Microbiologically Influenced Corrosion: An Engineering Insight (2nd ed.)", "venue": "Springer", "year": 2017, "doi_or_url": "10.1007/978-3-319-44306-5"},
+      "establishes": "MIC mechanisms (sulfate-reducing bacteria, iron-oxidizing bacteria, biofilms); preconditions: stagnant/low-flow or dead-leg geometry, untreated/under-treated water, nutrient/water availability; localized pitting and crevice attack.",
+      "appraisal": {"venue_tier": "academic monograph (Springer)", "author_standing": "active MIC researcher/author", "institution": "academic", "content_basis": "review-of-evidence", "citations": "to verify (Scopus/WoS)", "relevance": "high", "applicability": "Carbon-steel or stainless systems with stagnant/low-flow untreated water or fuel-water interfaces (service water, raw cooling water, EDG fuel oil). Not applicable to dry or continuously treated high-flow lines.", "confidence": "high", "note": "Verified via publisher; good engineering overview of MIC preconditions."}
+    },
+    {
+      "id": "littlelee2007",
+      "families": ["Microbiologically influenced corrosion"],
+      "type": "book",
+      "citation": {"authors": "B. J. Little, J. S. Lee", "title": "Microbiologically Influenced Corrosion", "venue": "Wiley", "year": 2007, "doi_or_url": "confirm"},
+      "establishes": "Foundational treatment of MIC by recognized authorities (incl. nuclear service-water experience): SRB/IOB roles, weld-crevice and low-flow susceptibility, diagnostics.",
+      "appraisal": {"venue_tier": "academic monograph (Wiley)", "author_standing": "recognized MIC authorities", "institution": "U.S. Naval Research Laboratory (Little)", "content_basis": "review-of-evidence", "citations": "to verify (Scopus/WoS)", "relevance": "high", "applicability": "Service-water and weld-crevice MIC where SRB/IOB diagnostics and low-flow/dead-leg susceptibility are in question (e.g., EDG service-water headers).", "confidence": "medium", "note": "From field knowledge; confirm edition/year/ISBN."}
+    },
+    {
+      "id": "chexal1996",
+      "families": ["Flow-accelerated corrosion"],
+      "type": "EPRI/industry-report",
+      "citation": {"authors": "B. Chexal, J. Horowitz, B. Dooley, et al.", "title": "Flow-Accelerated Corrosion in Power Plants, EPRI TR-106611", "venue": "Electric Power Research Institute (EPRI)", "year": 1996, "doi_or_url": "EPRI TR-106611"},
+      "establishes": "FAC of carbon steel; preconditions: low-Cr carbon steel + single- or two-phase flow + temperature window (~100-250 C, peak near 150 C) + pH and flow-velocity/geometry dependence; basis of the Chexal-Horowitz correlation (CHECWORKS).",
+      "appraisal": {"venue_tier": "EPRI consensus report", "author_standing": "named FAC authorities (Chexal, Horowitz, Dooley)", "institution": "EPRI (industry research)", "content_basis": "model/correlation + experimental + plant data", "citations": "to verify", "relevance": "high", "applicability": "Carbon-steel single-/two-phase flow lines in the FAC temperature window (feedwater, condensate, extraction steam). Not applicable to stainless or stagnant systems. Coverage-only here (no FAC event in corpus).", "confidence": "high", "note": "Canonical FAC reference."}
+    },
+    {
+      "id": "nrcbulletin8808",
+      "families": ["Fatigue"],
+      "type": "regulatory",
+      "citation": {"authors": "U.S. Nuclear Regulatory Commission", "title": "Bulletin 88-08: Thermal Stresses in Piping Connected to Reactor Coolant Systems", "venue": "U.S. NRC", "year": 1988, "doi_or_url": "confirm accession"},
+      "establishes": "Thermal fatigue of unisolable piping from turbulent penetration, thermal stratification, and thermal striping; cyclic surface thermal stress drives through-wall cracking; conditions = temperature differentials + cycling + susceptible geometry.",
+      "appraisal": {"venue_tier": "regulator bulletin", "author_standing": "NRC staff", "institution": "U.S. NRC", "content_basis": "regulatory-synthesis", "citations": "n/a", "relevance": "high", "applicability": "Unisolable lines with temperature differentials / stratification / striping (RCS-connected branch lines, mixing tees). The mechanical/vibration-fatigue sub-mode (e.g., EDG fuel tubing) needs a complementary mechanical-fatigue source.", "confidence": "high", "note": "Pairs with high-cycle/vibration fatigue events."}
+    },
+    {
+      "id": "revieuhlig2008",
+      "families": ["Galvanic corrosion", "External / soil-side corrosion"],
+      "type": "book",
+      "citation": {"authors": "R. W. Revie, H. H. Uhlig", "title": "Corrosion and Corrosion Control (4th ed.)", "venue": "Wiley", "year": 2008, "doi_or_url": "confirm"},
+      "establishes": "Galvanic series and dissimilar-metal/coating-defect localized corrosion; soil-side external corrosion of buried steel; role of coatings, cathodic protection, and electrolyte access.",
+      "appraisal": {"venue_tier": "standard textbook", "author_standing": "recognized authorities", "institution": "academic", "content_basis": "review-of-evidence", "citations": "to verify (Scopus/WoS)", "relevance": "medium", "applicability": "General anchor; tailor to the specific couple/soil/coating condition of the case (aluminum tank bottoms; buried carbon-steel condensate/CST piping with coating holidays). Confirm edition/year.", "confidence": "medium", "note": "Broad reference for galvanic + buried external-corrosion families."}
+    },
+    {
+      "id": "jones2017",
+      "families": ["Stress-corrosion cracking"],
+      "type": "book",
+      "citation": {"authors": "R. H. Jones (ed.)", "title": "Stress-Corrosion Cracking: Materials Performance and Evaluation (2nd ed.)", "venue": "ASM International", "year": 2017, "doi_or_url": "ISBN 978-1-62708-118-4"},
+      "establishes": "Comprehensive treatment of SCC across alloy systems: mechanisms, testing and evaluation methods (slow-strain-rate, fracture-mechanics K_ISCC), and material-specific susceptibility including austenitic stainless steels.",
+      "appraisal": {"venue_tier": "authoritative consensus handbook", "author_standing": "edited by a recognized SCC authority (R. H. Jones, PNNL)", "institution": "ASM International (professional society)", "content_basis": "review-of-evidence", "citations": "n/a (handbook)", "relevance": "high", "applicability": "SCC evaluation/testing methodology and cross-alloy susceptibility comparison; use when selecting a susceptibility test or judging alloy SCC behavior. Complements ASM 13A (fundamentals) and Speidel (chloride thresholds).", "confidence": "high", "note": "Recent (2017) standard reference; cite the relevant chapter in final. Publisher/ISBN verified."}
+    },
+    {
+      "id": "licina1988",
+      "families": ["Microbiologically influenced corrosion"],
+      "type": "EPRI/industry-report",
+      "citation": {"authors": "G. J. Licina", "title": "Sourcebook for Microbiologically Influenced Corrosion in Nuclear Power Plants, EPRI NP-5580", "venue": "Electric Power Research Institute (EPRI)", "year": 1988, "doi_or_url": "EPRI NP-5580"},
+      "establishes": "Nuclear-specific MIC reference: mechanisms, associated organisms, and fifteen plant case histories (especially service-water and standby systems); diagnosis, prevention, and control.",
+      "appraisal": {"venue_tier": "EPRI consensus report", "author_standing": "recognized nuclear-MIC specialist (Licina)", "institution": "EPRI (industry research)", "content_basis": "review-of-evidence + plant case histories", "citations": "n/a", "relevance": "high", "applicability": "Directly applicable to MIC in nuclear service-water and standby systems (raw/untreated water, stagnant headers, EDG cooling) - the closest-to-context MIC source in the set.", "confidence": "high", "note": "Foundational nuclear-MIC sourcebook (author/year verified); confirm if citing a later EPRI revision."}
+    },
+    {
+      "id": "borenstein1994",
+      "families": ["Microbiologically influenced corrosion"],
+      "type": "book",
+      "citation": {"authors": "S. W. Borenstein", "title": "Microbiologically Influenced Corrosion Handbook", "venue": "Woodhead Publishing", "year": 1994, "doi_or_url": "ISBN 978-1-85573-127-1"},
+      "establishes": "Engineering handbook on MIC with emphasis on weldments and power-plant service-water experience: metallurgical factors, diagnostics, and mitigation.",
+      "appraisal": {"venue_tier": "engineering handbook (Woodhead)", "author_standing": "recognized MIC/welding authority (Borenstein)", "institution": "industry / consulting", "content_basis": "review-of-evidence + field experience", "citations": "to verify (Scopus/WoS)", "relevance": "high", "applicability": "Weld-associated and service-water MIC where weldment susceptibility and diagnostics are central; pairs with Licina (nuclear case histories) and Little & Lee (mechanisms).", "confidence": "high", "note": "Publisher/ISBN verified; widely cited practitioner reference."}
+    }
+  ]
+}
