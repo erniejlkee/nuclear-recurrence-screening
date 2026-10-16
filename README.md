@@ -2,17 +2,17 @@
 
 Data and reproduction package for **"Learning From the Record: A
 Filtered–Probability–Space Framework for AI Screening Against Recurrence
-in Nuclear Operating Experience"** (Kee, Mohaghegh, Bui, Reihani;
-manuscript in review).
+in Nuclear Operating Experience"** (Kee, Mohaghegh, Bui, Reihani,
+Albati; manuscript in preparation).
 
 The U.S. nuclear fleet documents its failures thoroughly, yet resolved
 degradation mechanisms recur — studied and dispositioned at one plant or
 time, reappearing years later. The paper formalizes this as a gap
-between nested information sets and back-tests a mechanism-aware
-screener on a real recurrence (South Texas Project RWST chloride
+between the record and the information a decision actually used, and
+illustrates a mechanism-aware screener on a real recurrence (South Texas Project RWST chloride
 stress-corrosion cracking: 1999 finding, 2011 recurrence). This
 repository holds the evidence base and the executable Stage-1
-demonstration. Everything here is built from public records; every
+illustration. Everything here is built from public records; every
 event record carries its NRC ADAMS accession number.
 
 ## Quick start
@@ -25,7 +25,19 @@ reconstructs the public corpus as of 2011-08-31 (records are admitted by
 public only via a 2013 Information Notice — is correctly excluded),
 ranks mechanism families by precondition match, and prints the ranked
 brief next to a component-keyword baseline. Expected result: chloride
-SCC ranked first, ahead of the recurrence.
+SCC ranked first of 12 mechanism families, ahead of the recurrence.
+
+    python3 backtest_stage1_sensitivity.py
+
+Sensitivity checks on the same run (added 2026-10-16, manuscript r7):
+a design-only query without the hindsight terms *chloride*,
+*weld-residual* and *tensile* (SCC still first, overlap 4 vs 2); an
+admission rule that also requires the ADAMS accession-encoded date to
+precede the cutoff (same 21 records); rank and tie reporting; and
+multi-term keyword baselines. Note that on this small corpus the
+informed search `stainless AND crack` also returns the three SCC
+precedents, so the run illustrates the protocol's mechanics and does not
+estimate recall or show an advantage over an informed search.
 
 ## Contents
 
@@ -37,7 +49,8 @@ SCC ranked first, ahead of the recurrence.
 | `nrc_codes.json` | Controlled vocabulary / normalization codes |
 | `nrc_literature.json` | Supporting generic communications and literature anchors |
 | `build_nrc_leaks.py` | Rebuilds the SQLite database (and HTML browser) from the JSON sources |
-| `backtest_stage1.py` | The Stage-1 as-of-time back-test demonstration (see paper, back-test section) |
+| `backtest_stage1.py` | The Stage-1 as-of-time back-test illustration (see paper, back-test section) |
+| `backtest_stage1_sensitivity.py` | Sensitivity checks on the Stage-1 run: design-only query, accession-date filter, rank/ties, keyword baselines (imports `backtest_stage1.py` unchanged) |
 | `screen_plant.py` | Prototype precondition screen of a plant/component description against the mechanism layer |
 | `LER_Search_Instructions.md` | Component-anchored ADAMS/LER harvest protocol |
 | `mechanism_queries.md` | Mechanism- and precondition-anchored query protocol (the inverse search) |
