@@ -6,13 +6,17 @@ backtest_stage1.py
 Minimal, fully transparent Stage-1 back-test demonstration for the
 recurrence screener ("Learning From the Record", Section: back-test).
 
-Case: South Texas Project Unit 1 RWST, recurrence discovered September 2011.
-Cutoff t = 2011-08-31. The public corpus F_t is reconstructed from
-nrc_leaks.json by document date: ONLY records whose source document is
-dated <= t are admitted. Records describing pre-2011 events that entered
-the public record via later documents (e.g., IN 2013-18, dated 2013-09-13)
-are EXCLUDED from F_t -- including the database's own record of STP's
-1997/1999 finding, which entered public ADAMS only through the 2013 IN.
+Case: South Texas Project Unit 1 RWST, new leak indications found on
+20 September 2011. Cutoff t = 2011-08-31. The public corpus F_t is
+reconstructed from nrc_leaks.json by document date: ONLY records whose
+source document is dated <= t are admitted. The database holds one record
+per event, each cited to the primary document its facts came from
+(rule 11e), so a record enters F_t when that document does.
+
+Revised 2026-12-11: the STP sequence was previously one merged record
+compiled from IN 2013-18 (2013), which the date filter excluded. It is now
+four records (1997, 1999, 2011, 2012), each from its own docketed source.
+The script prints computed results only; it draws no conclusions.
 
 Screener: a deliberately simple structured precondition match (no LLM, no
 embeddings). The query is the component's attribute set; each mechanism
@@ -45,6 +49,7 @@ QUERY_TOKENS = {
     "tank",
 }
 KEYWORD_BASELINE = "rwst"
+CASE_PLANT = "South Texas"
 
 
 def doc_date(rec: dict) -> date | None:
@@ -63,9 +68,10 @@ def doc_date(rec: dict) -> date | None:
         return date(int(m.group(1)), int(m.group(2)), 28)
     a = str(rec.get("adams") or "")
     m = re.match(r"^ML(\d{2})(\d{3})", a)
-    if m:  # MLyyDDD: year 2000+yy, Julian day DDD
+    if m:  # MLyyDDD: Julian day DDD of year yy (ML99... is 1999; ML00... onward is 20yy)
         import datetime as _dt
-        return (_dt.date(2000 + int(m.group(1)), 1, 1)
+        yy = int(m.group(1))
+        return (_dt.date((1900 if yy >= 90 else 2000) + yy, 1, 1)
                 + _dt.timedelta(days=int(m.group(2)) - 1))
     m = re.match(r"^(\d{2})(\d{2})(\d{2})\d{4}$", a)
     if m:  # legacy yymmdd...
@@ -93,11 +99,13 @@ def main() -> None:
 
     print(f"cutoff t = {CUTOFF}   |F_t| = {len(corpus)} records "
           f"(of {len(recs)}; {len(excluded)} post-cutoff, excluded)")
-    stp_out = [r for _, r in excluded if "South Texas" in r.get("plant", "")]
-    if stp_out:
-        print("NOTE: STP's own 1997/1999 finding is NOT in F_t -- it entered "
-              "public ADAMS only via IN 2013-18 (2013). At t it lived in the "
-              "plant record L_t. (This is the H2 point.)\n")
+    # Same-plant records on either side of the cutoff (computed, no interpretation).
+    for label, group in (("in F_t", corpus), ("post-cutoff", excluded)):
+        same = [(d, r) for d, r in group if CASE_PLANT in r.get("plant", "")]
+        for d, r in same:
+            print(f"   {CASE_PLANT} record {label}: event {r.get('event_date','?')}, "
+                  f"{r.get('adams','')} [doc {d}], family {r.get('mechanism_family','?')}")
+    print()
 
     # ---- mechanism-aware screening over F_t ------------------------------
     rows = []

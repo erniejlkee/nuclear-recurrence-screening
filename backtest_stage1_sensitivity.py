@@ -20,7 +20,7 @@ imports unchanged. Three questions raised in review (M. Albati, rc6):
 
 Also reports several multi-term keyword baselines over the same corpus, as a
 less naive stand-in for an informed engineer's search. They run over the
-31-case database only, NOT over ADAMS, so they do not estimate ADAMS recall.
+database only (34 records from 2026-12-11), NOT over ADAMS, so they do not estimate ADAMS recall.
 
 Usage:  python3 backtest_stage1_sensitivity.py
 """
@@ -45,7 +45,8 @@ def acc_date(r):
     m = re.match(r"^ML(\d{2})(\d{3})", str(r.get("adams") or ""))
     if not m:
         return None
-    return dt.date(2000 + int(m.group(1)), 1, 1) + dt.timedelta(days=int(m.group(2)) - 1)
+    yy = int(m.group(1))  # ML99... was assigned in 1999; ML00... onward is 20yy
+    return dt.date((1900 if yy >= 90 else 2000) + yy, 1, 1) + dt.timedelta(days=int(m.group(2)) - 1)
 
 
 def corpus(recs, use_accession):

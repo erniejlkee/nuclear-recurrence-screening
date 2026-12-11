@@ -2,18 +2,19 @@
 
 Data and reproduction package for **"Learning From the Record: A
 Filtered–Probability–Space Framework for AI Screening Against Recurrence
-in Nuclear Operating Experience"** (Kee, Mohaghegh, Bui, Reihani,
-Albati; manuscript in preparation).
+in Nuclear Operating Experience"** (Kee, Albati, Bui, Reihani,
+Mohaghegh; manuscript in preparation).
 
 The U.S. nuclear fleet documents its failures thoroughly, yet resolved
 degradation mechanisms recur — studied and dispositioned at one plant or
 time, reappearing years later. The paper formalizes this as a gap
 between the record and the information a decision actually used, and
-illustrates a mechanism-aware screener on a real recurrence (South Texas Project RWST chloride
-stress-corrosion cracking: 1999 finding, 2011 recurrence). This
+illustrates a mechanism-aware screener on a documented case (South Texas Project Unit 1 RWST:
+chloride stress-corrosion cracking found in 1999 and accepted by analysis, new leak locations in
+2011, repair in 2012). This
 repository holds the evidence base and the executable Stage-1
 illustration. Everything here is built from public records; every
-event record carries its NRC ADAMS accession number.
+event record cites its NRC source document, and 30 of the 34 carry an ADAMS accession number.
 
 ## Quick start
 
@@ -21,11 +22,20 @@ event record carries its NRC ADAMS accession number.
 
 No dependencies beyond the Python 3 standard library. The script
 reconstructs the public corpus as of 2011-08-31 (records are admitted by
-*document* date, so the database's own record of STP's 1999 finding —
-public only via a 2013 Information Notice — is correctly excluded),
-ranks mechanism families by precondition match, and prints the ranked
-brief next to a component-keyword baseline. Expected result: chloride
-SCC ranked first of 12 mechanism families, ahead of the recurrence.
+*document* date), ranks mechanism families by precondition match, and
+prints the ranked brief next to a component-keyword baseline. Expected
+result: stress-corrosion cracking ranked first of 12 mechanism families,
+with four pre-cutoff precedents, one of them the plant's own 1999 finding.
+
+**Correction, 2026-12-11.** Earlier versions of this repository held the
+STP sequence as one record compiled from Information Notice 2013-18, and
+this README and `backtest_stage1.py` said the 1999 finding was "public
+only via" that notice. That was wrong. The 1999 relief request, the
+January 2000 failure analysis and the NRC's June 2000 authorization have
+been in ADAMS since 1999-2000 (ML993410128, ML003686982, ML003725735).
+The database now holds one record per event (1997, 1999, 2011, 2012),
+each cited to its own docketed source, and the script prints computed
+results only.
 
     python3 backtest_stage1_sensitivity.py
 
@@ -43,7 +53,7 @@ estimate recall or show an advantage over an informed search.
 
 | File | What it is |
 |---|---|
-| `nrc_leaks.json` | 31 accession-traceable tank-degradation events (plant, docket, dates, mechanism, preconditions, ADAMS accession + URL) |
+| `nrc_leaks.json` | 34 tank-degradation event records, 30 with an ADAMS accession number (plant, docket, dates, mechanism, preconditions, ADAMS accession + URL) |
 | `nrc_leaks.sqlite` | The same data plus mechanism/literature/plant-design tables, built by `build_nrc_leaks.py` |
 | `nrc_mechanisms.json` | Curated mechanism taxonomy: families and their preconditions (material, environment, stressor) |
 | `nrc_codes.json` | Controlled vocabulary / normalization codes |
