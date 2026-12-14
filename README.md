@@ -24,7 +24,7 @@ No dependencies beyond the Python 3 standard library. The script
 reconstructs the public corpus as of 2011-08-31 (records are admitted by
 *document* date), ranks mechanism families by precondition match, and
 prints the ranked brief next to a component-keyword baseline. Expected
-result: stress-corrosion cracking ranked first of 12 mechanism families,
+result: the stress-corrosion cracking family ranked first of 12 mechanism families,
 with four pre-cutoff precedents, one of them the plant's own 1999 finding.
 
 **Correction, 2026-12-11.** Earlier versions of this repository held the
@@ -39,13 +39,13 @@ results only.
 
     python3 backtest_stage1_sensitivity.py
 
-Sensitivity checks on the same run (added 2026-10-16, manuscript r7):
+Sensitivity checks on the same run (added 2026-10-16; figures updated 2026-12-11 for the 34-record build):
 a design-only query without the hindsight terms *chloride*,
 *weld-residual* and *tensile* (SCC still first, overlap 4 vs 2); an
 admission rule that also requires the ADAMS accession-encoded date to
-precede the cutoff (same 21 records); rank and tie reporting; and
+precede the cutoff (same 23 records); rank and tie reporting; and
 multi-term keyword baselines. Note that on this small corpus the
-informed search `stainless AND crack` also returns the three SCC
+informed search `stainless AND crack` also returns the four SCC
 precedents, so the run illustrates the protocol's mechanics and does not
 estimate recall or show an advantage over an informed search.
 
@@ -72,8 +72,9 @@ Records were harvested from public ADAMS
 (`adamswebsearch2.nrc.gov`) and the INL LER search (`lersearch.inl.gov`)
 using the two query protocols above, then normalized into the controlled
 mechanism vocabulary. Nothing is invented: a record enters the database
-only with a real accession number, and the back-test enforces the
-as-of-time rule mechanically. Plant-proprietary (Stage-2)
+only with a cited public NRC source document (30 of the 34 by ADAMS
+accession number, the rest by NRC document number or web page), and the
+back-test enforces the as-of-time rule mechanically. Plant-proprietary (Stage-2)
 corrective-action records are deliberately **not** in this repository;
 the paper's back-test protocol explains the staging and confidentiality
 boundary.
