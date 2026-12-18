@@ -54,6 +54,7 @@ estimate recall or show an advantage over an informed search.
 | File | What it is |
 |---|---|
 | `nrc_leaks.json` | 34 tank-degradation event records, 30 with an ADAMS accession number (plant, docket, dates, mechanism, preconditions, ADAMS accession + URL) |
+| `PROVENANCE.md` | Where each field comes from (recorded, derived or assumed by the authors), the 2026-12-18 source check of all 34 records, and the corrections it led to. No data here are synthetic. |
 | `nrc_leaks.sqlite` | The same data plus mechanism/literature/plant-design tables, built by `build_nrc_leaks.py` |
 | `nrc_mechanisms.json` | Curated mechanism taxonomy: families and their preconditions (material, environment, stressor) |
 | `nrc_codes.json` | Controlled vocabulary / normalization codes |
